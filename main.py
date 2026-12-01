@@ -193,6 +193,7 @@ def consultar_usuario(email: str = Depends(verificar_token)):
     cursor.execute(sql, (email,))
     usuario = cursor.fetchone()
 
+    
     cursor.close()
     conexion.close()
 
@@ -200,3 +201,21 @@ def consultar_usuario(email: str = Depends(verificar_token)):
         raise HTTPException(404, "Usuario no encontrado")
 
     return usuario
+
+
+# =====================================
+# ENDPOINT 4: INFORMACION DEL DESARROLLADOR
+# =====================================
+
+@app.get("/desarrollado")
+def desarrollado():
+
+    return {
+        "desarrollador": "Rusbel Yampier Mamani Maraza",
+        "universidad": "Universidad Nacional del Altiplano",
+        "facultad": "Ingeniería Estadística e Informática",
+        "proyecto": "API Estadística Aplicada",
+        "lenguaje": "Python",
+        "framework": "FastAPI",
+        "base_de_datos": "MariaDB"
+    }
